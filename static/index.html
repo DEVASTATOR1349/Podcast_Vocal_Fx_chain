@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Voice Sample Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <span class="eyebrow">VOICE SAMPLE STUDIO · MVP</span>
+      <h1>Подготовьте голос<br>к клонированию.</h1>
+      <p>Очистка комнаты или улицы, аккуратный EQ и оптическая компрессия — локально, без отправки голоса во внешние сервисы.</p>
+    </header>
+
+    <form id="form">
+      <section class="panel upload">
+        <div><span class="step">01</span><h2>Исходная запись</h2></div>
+        <label class="drop" id="drop">
+          <input id="file" name="file" type="file" accept="audio/*" required>
+          <span class="drop-icon">＋</span>
+          <strong id="file-label">Перетащите аудиофайл</strong>
+          <small>или нажмите для выбора · WAV, MP3, M4A, FLAC</small>
+        </label>
+      </section>
+
+      <section class="panel">
+        <div><span class="step">02</span><h2>Голосовой характер</h2></div>
+        <div class="tabs"><button type="button" class="active" data-gender="male">Мужской</button><button type="button" data-gender="female">Женский</button></div>
+        <div id="presets" class="preset-grid"></div>
+      </section>
+
+      <section class="panel split">
+        <div class="environment">
+          <div><span class="step">03</span><h2>Где записано?</h2></div>
+          <label><input type="radio" name="environment" value="indoor" checked><span><b>В помещении</b><small>Комнатный хвост, гул, вентилятор</small></span></label>
+          <label><input type="radio" name="environment" value="outdoor"><span><b>На улице</b><small>Ветер и широкий фоновый шум</small></span></label>
+        </div>
+        <div class="strength">
+          <h2>Интенсивность</h2>
+          <output id="strength-value">70%</output>
+          <input id="strength" name="strength" type="range" min="0" max="1" step="0.05" value="0.7">
+          <div class="scale"><span>бережно</span><span>сильнее</span></div>
+        </div>
+      </section>
+
+      <button id="submit" class="process" type="submit"><span>Обработать голос</span><i>→</i></button>
+    </form>
+
+    <section id="result" class="result hidden">
+      <div class="result-title"><span class="eyebrow">ГОТОВО</span><h2>Сравните результат</h2></div>
+      <div class="players">
+        <article><small>ОРИГИНАЛ</small><audio id="original" controls></audio></article>
+        <article class="processed"><small>ОБРАБОТАНО</small><audio id="processed" controls></audio></article>
+      </div>
+      <div id="metrics" class="metrics"></div>
+      <div class="actions"><a id="download" download>Скачать WAV</a><a id="report" download>JSON-отчёт</a></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
+
